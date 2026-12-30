@@ -71,7 +71,7 @@ export async function showPrograms(el, kind) {
   fill(el, 
     h('div.head', {},
       h('div.grow', {}, h('h1', {}, kind === 'store' ? 'Store apps' : 'Programs'), h('div.sub', { id: 'count' }, '')),
-      h('label.search', {}, icon('search'), h('input', { id: 'q', type: 'text', placeholder: 'Search name or publisher', value: ui.query, spellcheck: false, oninput: (e) => { ui.query = e.target.value; drawRows(); } })),
+      h('label.search', {}, icon('search'), h('input', { id: 'q', type: 'text', placeholder: 'Search name or publisher', value: ui.query, autocomplete: 'off', spellcheck: false, oninput: (e) => { ui.query = e.target.value; drawRows(); } })),
       refresh,
       kind === 'desktop' ? h('button.btn', { onclick: forcedDialog, title: 'For programs that are not in this list' }, 'Remove a folder…') : null,
       h('button.btn', { onclick: () => call('export_list').then((p) => p && toast(`Saved to ${p}`)).catch(oops) }, 'Export'),
@@ -171,8 +171,8 @@ function drawInspect() {
 }
 
 export async function forcedDialog(_, folder = '') {
-  const path = h('input', { type: 'text', value: folder, placeholder: 'C:\\Program Files\\Example', spellcheck: false });
-  const name = h('input', { type: 'text', placeholder: 'Only needed if the folder has a different name', spellcheck: false });
+  const path = h('input', { type: 'text', value: folder, placeholder: 'C:\\Program Files\\Example', autocomplete: 'off', spellcheck: false });
+  const name = h('input', { type: 'text', placeholder: 'Only needed if the folder has a different name', autocomplete: 'off', spellcheck: false });
   const content = h('div', {},
     h('label.field', {}, h('span', {}, 'Program folder'), h('div.row', {}, path, h('button.btn', { type: 'button', onclick: async () => { const p = await call('pick_folder').catch(oops); if (p) path.value = p; } }, 'Browse…'))),
     h('label.field', {}, h('span', {}, 'Program name'), name));

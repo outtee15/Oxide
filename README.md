@@ -10,7 +10,7 @@ JavaScript, with no Node and no bundler.
 
 ## Install it
 
-Download `Oxide_1.0.1_x64-setup.exe` from the
+Download `Oxide_1.0.2_x64-setup.exe` from the
 [latest release](https://github.com/outtee15/Oxide/releases/latest) and run it.
 It installs for all users and adds Oxide to the Start menu. To remove it later,
 use Windows Settings under Apps.
