@@ -10,7 +10,7 @@ JavaScript, with no Node and no bundler.
 
 ## Install it
 
-Download `Oxide_1.0.2_x64-setup.exe` from the
+Download `Oxide_1.1.0_x64-setup.exe` from the
 [latest release](https://github.com/outtee15/Oxide/releases/latest) and run it.
 It installs for all users and adds Oxide to the Start menu. To remove it later,
 use Windows Settings under Apps.
@@ -21,6 +21,10 @@ unknown publisher. **More info**, then **Run anyway** continues.
 Oxide asks for administrator rights each time it opens, because most
 uninstallers, restore points and system-wide leftovers need them. It uses the
 WebView2 runtime that ships with Windows 11.
+
+When a newer version is out, Oxide shows an **Update** button. It downloads the
+installer from this repository, checks its signature and installs it. The check
+at launch can be turned off in Settings.
 
 ## An uninstall, step by step
 
@@ -95,6 +99,19 @@ npx @tauri-apps/cli@2.13.1 build
 ```
 
 The result is in `target\release\bundle\nsis`.
+
+### Making a release
+
+Updates are signed. The public key is in `app/tauri.conf.json`; the private key
+is not in this repository, and without it Oxide will refuse an update.
+
+```powershell
+.\scripts\release.ps1
+```
+
+This builds the signed installer and `latest.json` into `dist`. Attach both to a
+GitHub release named after the version (`v1.1.0`). Installed copies find the
+update through `latest.json` on the newest release, so never leave it out.
 
 ## Test
 

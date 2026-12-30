@@ -95,7 +95,7 @@ export function tools(el) {
   fill(el, head('Windows tools'), h('div.body', {}, h('div.tools', {}, TOOLS.map(([id, name, why]) => h('button', { onclick: () => call('launch_tool', { id }).catch(oops) }, h('span.grow', {}, h('b', {}, name), h('small', {}, why)), icon('open'))))));
 }
 
-export function settings(el, status) {
+export function settings(el, status, lookForUpdate) {
   const s = store.settings;
   const save = (k, v) => { s[k] = v; call('set_settings', { settings: s }).catch(oops); };
   const sw = (k, name, why) => h('label.opt', {}, h('input.switch', { type: 'checkbox', checked: s[k], onchange: (e) => save(k, e.target.checked) }), h('span', {}, h('b', {}, name), h('p', {}, why)));
@@ -109,5 +109,8 @@ export function settings(el, status) {
     pick('deleteMethod', 'Removed files', 'Backups can be restored with one click. Windows may delete items outright if they are too large for the Recycle Bin.', [['vault', 'Move to an Oxide backup'], ['recycle', 'Move to the Recycle Bin'], ['permanent', 'Delete permanently']]),
     h('h2.section', {}, 'List'),
     sw('showHidden', 'Show system components and updates', 'Entries that Windows hides from its own list. Removing them can break other apps.'),
+    h('h2.section', {}, 'Updates'),
+    sw('checkUpdates', 'Check for updates when Oxide opens', 'Asks GitHub for the latest version. Nothing about your apps is sent.'),
+    h('div.total', {}, h('button.btn', { onclick: async (e) => { e.target.disabled = true; await lookForUpdate(true); e.target.disabled = false; } }, 'Check now')),
     h('p.muted', { style: 'margin-top:26px' }, `Oxide ${status.version}. Backups and history are stored in `, h('span.mono', {}, status.dataDir))));
 }

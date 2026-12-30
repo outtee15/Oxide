@@ -24,6 +24,12 @@ pub struct State {
     cancel_scan: Arc<AtomicBool>,
 }
 
+impl State {
+    pub fn uninstalling(&self) -> bool {
+        !self.session.lock().unwrap().apps.is_empty()
+    }
+}
+
 #[derive(Default)]
 struct Session {
     apps: Vec<Fingerprint>,
@@ -55,16 +61,16 @@ fn inventory_all() -> Vec<App> {
 #[serde(rename_all = "camelCase")]
 pub struct Status {
     elevated: bool,
-    version: &'static str,
+    version: String,
     pending: Vec<String>,
     data_dir: String,
 }
 
 #[tauri::command]
-pub fn status() -> Status {
+pub fn status(app: AppHandle) -> Status {
     Status {
         elevated: util::is_elevated(),
-        version: env!("CARGO_PKG_VERSION"),
+        version: app.package_info().version.to_string(),
         pending: store::pending()
             .map(|p| p.apps.into_iter().map(|a| a.app.name).collect())
             .unwrap_or_default(),

@@ -119,6 +119,8 @@ pub struct Settings {
     pub show_hidden: bool,
     /// Use the uninstaller's silent mode when several apps are removed at once.
     pub quiet_batch: bool,
+    /// Look for a newer version when Oxide opens.
+    pub check_updates: bool,
 }
 
 impl Default for Settings {
@@ -129,6 +131,7 @@ impl Default for Settings {
             delete_method: DeleteMethod::Vault,
             show_hidden: false,
             quiet_batch: false,
+            check_updates: true,
         }
     }
 }

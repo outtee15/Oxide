@@ -64,6 +64,10 @@ button, input, select { font: inherit; color: inherit; }
 #view { flex: 1; min-height: 0; display: flex; flex-direction: column; outline: none; }
 .notice { display: flex; align-items: center; gap: 12px; padding: 9px 20px; background: #2b2618; border-bottom: 1px solid #463c20; }
 .notice .ic { color: var(--warn); }
+.notice.news { background: #172621; border-color: #2c443b; }
+.notice.news .ic { color: var(--keep); }
+.btn.go { background: var(--keep); border-color: var(--keep); color: #0c211a; font-weight: 650; }
+.btn.go:hover:not(:disabled) { background: #96d6bb; border-color: #96d6bb; }
 .head { display: flex; align-items: center; gap: 10px; padding: 18px 20px 14px; }
 .head .sub { color: var(--muted); }
 .search { display: flex; align-items: center; gap: 8px; width: 230px; padding: 0 10px; height: 32px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--bg); color: var(--muted); }

@@ -15,6 +15,7 @@ serde_json = "1"
 tauri = { version = "2.13", features = ["custom-protocol"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-single-instance = "2"
+tauri-plugin-updater = { version = "2.14", default-features = false, features = ["native-tls", "system-proxy"] }
 winreg = "0.56"
 
 [dependencies.windows]

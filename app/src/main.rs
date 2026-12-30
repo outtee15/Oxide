@@ -2,6 +2,7 @@
 
 mod commands;
 mod shell;
+mod update;
 
 use tauri::Manager;
 
@@ -18,6 +19,7 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(commands::State::default())
         .setup(|app| {
             let w = app.get_webview_window("main").expect("main window");
@@ -27,6 +29,9 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::status,
+            update::check_update,
+            update::install_update,
+            update::open_release_page,
             commands::restart_elevated,
             commands::enable_protection,
             commands::list_apps,
