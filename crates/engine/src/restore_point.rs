@@ -162,16 +162,41 @@ fn make(description: &str) -> Result<PointResult> {
             });
         }
         let seq = status.llSequenceNumber;
+        // Success here only means the snapshot was started. If the calling
+        // process exits before it is finished, Windows drops it silently, so
+        // stay alive until the point can really be found.
+        let mut found = wait_for(seq, Duration::from_secs(90));
         info.dwEventType = END_SYSTEM_CHANGE;
         info.llSequenceNumber = seq;
         let mut end = STATEMGRSTATUS::default();
         let _ = set(&info, &mut end);
+        if found {
+            std::thread::sleep(Duration::from_secs(2));
+            found = wait_for(seq, Duration::ZERO);
+        }
         Ok(PointResult {
-            ok: true,
+            ok: found,
             sequence: seq,
             disabled: false,
-            message: String::new(),
+            message: if found {
+                String::new()
+            } else {
+                "Windows started a restore point but did not keep it. The space set aside for restore points may be full.".into()
+            },
         })
+    }
+}
+
+fn wait_for(sequence: i64, limit: Duration) -> bool {
+    let start = Instant::now();
+    loop {
+        if list().iter().any(|p| p.sequence == sequence) {
+            return true;
+        }
+        if start.elapsed() >= limit {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(700));
     }
 }
 
