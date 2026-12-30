@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The window may call Oxide's own commands and listen to its events. Nothing else.",
+  "windows": ["main"],
+  "permissions": ["core:event:default", "core:window:allow-show"]
+}

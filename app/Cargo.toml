@@ -1,0 +1,22 @@
+[package]
+name = "oxide"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Uninstall Windows apps and clean up what they leave behind"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+oxide-engine = { path = "../crates/engine" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2.13", features = ["custom-protocol"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+winreg = "0.56"
+
+[dependencies.windows]
+version = "0.62.2"
+features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"]
